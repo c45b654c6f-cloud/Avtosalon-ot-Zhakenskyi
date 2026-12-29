@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Zhakenskyi Auto | Автосалон</title>
+<style>
+:root {
+  --bg:#090d17;
+  --panel:#131a2a;
+  --blue:#3987ff;
+  --text:#f5f7ff;
+  --muted:#a8b2c8;
+  --border:#29334a;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);color:var(--text);
+}
+a {color:inherit;text-decoration:none}
+button,input,select,textarea {font:inherit}
+header {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6%;background:#0e1422;
+  border-bottom:1px solid var(--border);gap:15px;
+  position:sticky;top:0;z-index:5;
+}
+.logo {font-size:19px;font-weight:900}
+.logo span {color:var(--blue)}
+nav {display:flex;gap:16px;font-size:13px;color:var(--muted)}
+nav a:hover {color:white}
+.hero {
+  padding:76px 6%;text-align:center;
+  background:radial-gradient(ellipse at top,#193d73 0%,#10182b 42%,var(--bg) 78%);
+}
+.tag {
+  display:inline-block;border:1px solid #3a5c91;
+  color:#9fc7ff;border-radius:30px;padding:8px 14px;
+  font-size:12px;margin-bottom:22px;
+}
+h1 {font-size:clamp(34px,7vw,65px);line-height:1.08}
+h1 span {color:#58a0ff}
+.hero p {color:var(--muted);line-height:1.8;margin:20px auto;max-width:550px}
+.btn {
+  display:inline-block;border:0;border-radius:9px;padding:13px 18px;
+  background:var(--blue);color:white;font-weight:bold;
+  cursor:pointer;text-align:center;
+}
+.btn:hover {filter:brightness(1.12)}
+.btn.secondary {background:#252f44}
+section {padding:48px 6%;scroll-margin-top:80px}
+.heading {font-size:29px;margin-bottom:10px}
+.sub {color:var(--muted);line-height:1.7;margin-bottom:23px}
+.toolbar {display:flex;gap:10px;margin-bottom:22px}
+input,select,textarea {
+  background:#0d1422;color:white;border:1px solid var(--border);
+  border-radius:9px;padding:13px;width:100%;min-width:0;
+}
+input::placeholder,textarea::placeholder {color:#8995aa}
+.toolbar input {flex:1}
+.toolbar select {max-width:190px}
+.cars {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+}
+.card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+}
+.card img {width:100%;height:185px;object-fit:cover;display:block;background:#202b40}
+.card-body {padding:16px}
+.card h3 {font-size:19px;margin-bottom:9px}
+.spec {color:var(--muted);font-size:13px;line-height:1.8}
+.price {font-size:22px;font-weight:800;margin:13px 0 5px}
+.price-note {color:var(--muted);font-size:12px}
+.card-actions {display:flex;gap:8px;margin-top:15px}
+.card-actions .btn {flex:1;padding:11px 7px;font-size:13px}
+.empty {padding:25px;color:var(--muted);grid-column:1/-1}
+.payment {background:#101727}
+.calc-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:22px;
+}
+.field {margin:16px 0}
+.field label {display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.result {font-size:28px;font-weight:800;color:#71adff;margin:16px 0}
+.notice {font-size:12px;color:var(--muted);line-height:1.7}
+.about-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.feature {padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.feature b {display:block;margin-bottom:8px}
+.feature p {font-size:13px;color:var(--muted);line-height:1.7}
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form {display:grid;gap:12px}
+textarea {resize:vertical;min-height:110px}
+footer {border-top:1px solid var(--border);padding:25px 6%;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+footer a {color:#8ebcff}
+@media(max-width:850px) {
+  .cars {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-grid,.contact-grid {grid-template-columns:1fr}
+}
+@media(max-width:560px) {
+  header {flex-direction:column}
+  nav {gap:12px;flex-wrap:wrap;justify-content:center}
+  .hero {padding:58px 5%}
+  section {padding:35px 5%}
+  .cars {grid-template-columns:1fr}
+  .card img {height:220px}
+  .toolbar {flex-direction:column}
+  .toolbar select {max-width:none}
+  .about-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">ZHAKENSKYI <span>AUTO</span></a>
+  <nav>
+    <a href="#cars">Каталог</a>
+    <a href="#payment">Кредит</a>
+    <a href="#about">О нас</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="tag">AVTOSALON OT ZHAKENSKYI</div>
+  <h1>ТВОЯ МАШИНА.<br><span>ТВОЙ ВЫБОР.</span></h1>
+  <p>Подбери автомобиль под свой бюджет.
+  Сравни цены, рассчитай примерный платёж
+  и свяжись с нашим дилером.</p>
+  <a class="btn" href="#cars">Выбрать автомобиль →</a>
+</section>
+
+<section id="cars">
+  <h2 class="heading">Каталог автомобилей</h2>
+  <p class="sub">10 моделей для разных целей и бюджетов.</p>
+  <div class="toolbar">
+    <input id="search" placeholder="🔎 Поиск: Camry, BMW, Lexus..."
+      oninput="renderCars()">
+    <select id="sort" onchange="renderCars()">
+      <option value="default">Сортировка</option>
+      <option value="cheap">Сначала дешевле</option>
+      <option value="expensive">Сначала дороже</option>
+    </select>
+  </div>
+  <div class="cars" id="carList"></div>
+</section>
+
+<section class="payment" id="payment">
+  <h2 class="heading">Кредит и рассрочка</h2>
+  <p class="sub">Рассчитай ориентировочный ежемесячный платёж.</p>
+  <div class="calc-grid">
+    <div class="box">
+      <div class="field">
+        <label for="carSelect">Выбери автомобиль</label>
+        <select id="carSelect" onchange="calculate()"></select>
+      </div>
+      <div class="field">
+        <label for="method">Способ оплаты</label>
+        <select id="method" onchange="calculate()">
+          <option value="cash">Наличные / полная оплата</option>
+          <option value="credit">Кредит — пример 20% годовых</option>
+          <option value="installment">Рассрочка — пример 0%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="deposit">Первоначальный взнос (₸)</label>
+        <input id="deposit" type="number" min="0" value="1000000"
+          oninput="calculate()">
+      </div>
+      <div class="field">
+        <label for="months">Срок оплаты</label>
+        <select id="months" onchange="calculate()">
+          <option value="12">12 месяцев</option>
+          <option value="24">24 месяца</option>
+          <option value="36" selected>36 месяцев</option>
+          <option value="48">48 месяцев</option>
+          <option value="60">60 месяцев</option>
+        </select>
+      </div>
+    </div>
+    <div class="box">
+      <div class="spec">Стоимость автомобиля</div>
+      <div class="result" id="total">—</div>
+      <div class="spec">Ежемесячный платёж</div>
+      <div class="result" id="monthly">—</div>
+      <div class="spec" id="remaining"></div>
+      <br>
+      <a class="btn" id="dealLink" href="#contact">Уточнить условия у дилера</a>
+      <p class="notice" style="margin-top:16px">
+        Расчёт предварительный и не является предложением банка.
+        Реальная ставка, комиссии, одобрение кредита и доступность
+        рассрочки зависят от банка и условий продавца. Рассрочка 0%
+        показана только как пример.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="heading">Почему Zhakenskyi Auto?</h2>
+  <p class="sub">Помогаем подобрать автомобиль и узнать условия покупки.</p>
+  <div class="about-grid">
+    <div class="feature">
+      <b>🚘 Выбор машин</b>
+      <p>Каталог с ценами и характеристиками автомобилей.</p>
+    </div>
+    <div class="feature">
+      <b>🧮 Расчёт платежа</b>
+      <p>Сравнение полной оплаты, кредита и примерной рассрочки.</p>
+    </div>
+    <div class="feature">
+      <b>💬 Связь с дилером</b>
+      <p>Задай вопрос об автомобиле и договорись о консультации.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="heading">Обратная связь</h2>
+  <p class="sub">Оставь сообщение — откроется WhatsApp с готовым текстом.</p>
+  <div class="contact-grid">
+    <div class="box">
+      <h3 style="margin-bottom:17px">Написать дилеру</h3>
+      <form id="feedback">
+        <input id="clientName" placeholder="Твоё имя" required>
+        <input id="clientPhone" type="tel"
+          placeholder="Твой номер телефона" required>
+        <select id="clientCar">
+          <option value="Не выбрал автомобиль">Интересующий автомобиль</option>
+        </select>
+        <select id="clientMethod">
+          <option>Хочу купить за наличные</option>
+          <option>Интересует кредит</option>
+          <option>Интересует рассрочка</option>
+        </select>
+        <textarea id="message" placeholder="Твой вопрос или пожелания"></textarea>
+        <button class="btn" type="submit">Отправить заявку в WhatsApp</button>
+      </form>
+      <p class="notice" style="margin-top:13px">
+        Перед отправкой проверь данные. Сообщение откроется в WhatsApp,
+        отправить его нужно будет самостоятельно.
+      </p>
+    </div>
+    <div class="box">
+      <h3 style="margin-bottom:12px">Контакты дилера</h3>
+      <p class="spec" style="line-height:2.2">
+        Автосалон: Avtosalon ot Zhakenskyi<br>
+        Город: Актау, Казахстан<br>
+        Телефон: укажи свой номер<br>
+        График: уточняется
+      </p>
+      <br>
+      <a class="btn" id="dealerLink" href="#" target="_blank"
+        rel="noopener noreferrer">Связаться с дилером</a>
+      <p class="notice" style="margin-top:16px">
+        Чтобы кнопки заработали, замени номер WhatsApp в коде
+        на свой или номер дилера в международном формате,
+        только цифры, без плюса и пробелов.
+      </p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 Avtosalon ot Zhakenskyi Mobile Applicatio<br>
+  Каталог демонстрационный. Цены и наличие необходимо подтвердить у продавца.<br>
+  <a href="#home">Вернуться наверх ↑</a>
+</footer>
+
+<script>
+// ЗАМЕНИТЕ НОМЕР НА РЕАЛЬНЫЙ НОМЕР ДИЛЕРА.
+// Формат: код страны + номер, только цифры.
+const DEALER_PHONE = "77000000000";
+
+const cars = [
+  {name:"Toyota Camry 70",year:2021,engine:"2.5 л",gear:"Автомат",price:14500000,img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80"},
+  {name:"Mercedes-Benz E-Class",year:2020,engine:"2.0 л",gear:"Автомат",price:18000000,img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80"},
+  {name:"BMW 5 Series",year:2022,engine:"2.0 л",gear:"Автомат",price:21000000,img:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80"},
+  {name:"Lexus ES 250",year:2021,engine:"2.5 л",gear:"Автомат",price:19000000,img:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80"},
+  {name:"Hyundai Sonata",year:2022,engine:"2.0 л",gear:"Автомат",price:11500000,img:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80"},
+  {name:"Kia K5",year:2022,engine:"2.0 л",gear:"Автомат",price:12500000,img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"},
+  {name:"Toyota Land Cruiser",year:2020,engine:"4.0 л",gear:"Автомат",price:35000000,img:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"},
+  {name:"Lexus RX 350",year:2021,engine:"3.5 л",gear:"Автомат",price:26000000,img:"https://images.unsplash.com/photo-1518987048-93e29699e79a?auto=format&fit=crop&w=900&q=80"},
+  {name:"Volkswagen Passat",year:2020,engine:"2.0 л",gear:"Автомат",price:9500000,img:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"},
+  {name:"BMW 3 Series",year:2021,engine:"2.0 л",gear:"Автомат",price:16000000,img:"https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=80"}
+];
+
+const money = n => Math.round(n).toLocaleString("ru-RU") + " ₸";
+
+function renderCars() {
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const sort = document.getElementById("sort").value;
+  let list = cars.filter(c => c.name.toLowerCase().includes(query));
+  if (sort === "cheap") list.sort((a,b) => a.price-b.price);
+  if (sort === "expensive") list.sort((a,b) => b.price-a.price);
+
+  document.getElementById("carList").innerHTML = list.length
+    ? list.map(c => `
+      <article class="card">
+        <img src="${c.img}" alt="${c.name}" loading="lazy">
+        <div class="card-body">
+          <h3>${c.name}</h3>
+          <div class="spec">Год: ${c.year}<br>
+          Двигатель: ${c.engine}<br>Коробка: ${c.gear}</div>
+          <div class="price">${money(c.price)}</div>
+          <div class="price-note">Цена для примера, уточняйте наличие</div>
+          <div class="card-actions">
+            <button class="btn" onclick="chooseCar('${c.name}')">Выбрать</button>
+            <button class="btn secondary" onclick="askDealer('${c.name}')">Дилер</button>
+          </div>
+        </div>
+      </article>`).join("")
+    : '<p class="empty">Автомобиль не найден. Попробуй другое название.</p>';
+}
+
+function chooseCar(name) {
+  document.getElementById("carSelect").value = name;
+  document.getElementById("clientCar").value = name;
+  calculate();
+  document.getElementById("payment").scrollIntoView({behavior:"smooth"});
+}
+
+function askDealer(name) {
+  document.getElementById("clientCar").value = name;
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+function calculate() {
+  const car = cars.find(c => c.name === document.getElementById("carSelect").value) || cars[0];
+  const method = document.getElementById("method").value;
+  const months = Number(document.getElementById("months").value);
+  const deposit = Math.max(0, Number(document.getElementById("deposit").value) || 0);
+  const loan = Math.max(0, car.price - Math.min(deposit, car.price));
+  let monthly = 0;
+
+  if (method === "cash") {
+    monthly = 0;
+    document.getElementById("remaining").textContent =
+      "При полной оплате к оплате: " + money(car.price);
+    document.getElementById("monthly").textContent = "Без платежей";
+  } else {
+    const rate = method === "credit" ? 0.20 / 12 : 0;
+    monthly = rate === 0
+      ? loan / months
+      : loan * rate / (1 - Math.pow(1 + rate, -months));
+    document.getElementById("monthly").textContent = money(monthly);
+    document.getElementById("remaining").textContent =
+      "Сумма финансирования: " + money(loan) +
+      " · Срок: " + months + " мес.";
+  }
+
+  document.getElementById("total").textContent = money(car.price);
+  const text = "Здравствуйте! Интересует " + car.name +
+    ". Цена в каталоге: " + money(car.price) +
+    ". Способ оплаты: " +
+    (method === "cash" ? "наличные" : method === "credit" ? "кредит" : "рассрочка") +
+    ". Первоначальный взнос: " + money(Math.min(deposit, car.price)) +
+    ". Подскажите реальные условия и наличие.";
+  document.getElementById("dealLink").href =
+    "https://wa.me/" + DEALER_PHONE + "?text=" + encodeURIComponent(text);
+}
+
+document.getElementById("feedback").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("clientName").value.trim();
+  const phone = document.getElementById("clientPhone").value.trim();
+  const car = document.getElementById("clientCar").value;
+  const method = document.getElementById("clientMethod").value;
+  const message = document.getElementById("message").value.trim();
+
+  const text = "Заявка с сайта Zhakenskyi Auto\n" +
+    "Имя: " + name + "\nТелефон клиента: " + phone +
+    "\nАвтомобиль: " + car + "\nОплата: " + method +
+    "\nВопрос: " + (message || "Нет дополнительного вопроса");
+
+  window.open("https://wa.me/" + DEALER_PHONE +
+    "?text=" + encodeURIComponent(text), "_blank");
+});
+
+document.getElementById("dealerLink").href = "https://wa.me/" + DEALER_PHONE;
+
+const carSelect = document.getElementById("carSelect");
+const clientCar = document.getElementById("clientCar");
+cars.forEach(c => {
+  carSelect.add(new Option(c.name + " — " + money(c.price), c.name));
+  clientCar.add(new Option(c.name, c.name));
+});
+renderCars();
+calculate();
+</script>
+</body>
+</html>
